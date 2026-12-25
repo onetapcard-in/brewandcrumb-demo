@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew & Crumb | Artisan Coffee & Bakery</title>
+  <!-- Google Fonts: Playfair Display (Luxury Serif) & Plus Jakarta Sans (Clean Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1F130D',
+            roast: '#2E1D14',
+            gold: '#C9965A',
+            goldLight: '#E0B47B',
+            cream: '#FAF6F0',
+            sand: '#F1E9DD'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(31, 19, 13, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C9965A 0%, #E6BF8A 50%, #B37E42 100%);
+    }
+    .hero-overlay {
+      background: linear-gradient(to right, rgba(20, 11, 7, 0.88) 0%, rgba(20, 11, 7, 0.55) 55%, rgba(20, 11, 7, 0.25) 100%);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-gold selection:text-white">
+
+  <!-- TOP NAVIGATION -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-gold/20 transition-all">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="/index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-espresso font-serif font-bold text-xl shadow-lg group-hover:scale-105 transition">
+          B
+        </div>
+        <div>
+          <span class="font-serif text-xl md:text-2xl font-bold text-cream tracking-wide">Brew &amp; Crumb</span>
+          <span class="block text-[10px] tracking-[0.25em] text-gold uppercase -mt-1">Artisan Cafe</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu (Relative Links) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/85">
+        <a href="/index.html" class="text-gold border-b border-gold pb-0.5">Home</a>
+        <a href="/menu.html" class="hover:text-gold transition">Menu</a>
+        <a href="/about.html" class="hover:text-gold transition">About</a>
+        <a href="/gallery.html" class="hover:text-gold transition">Gallery</a>
+        <a href="/contact.html" class="hover:text-gold transition">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 gold-gradient text-espresso font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg hover:shadow-gold/30 hover:scale-105 transition cursor-pointer">
+          <i class="fa-regular fa-calendar-check"></i> Book a Table
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-cream text-2xl p-2" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-espresso border-t border-gold/20 px-6 py-5 space-y-4">
+      <a href="/index.html" class="block text-gold font-medium">Home</a>
+      <a href="/menu.html" class="block text-cream/90 hover:text-gold">Menu</a>
+      <a href="/about.html" class="block text-cream/90 hover:text-gold">About</a>
+      <a href="/gallery.html" class="block text-cream/90 hover:text-gold">Gallery</a>
+      <a href="/contact.html" class="block text-cream/90 hover:text-gold">Contact</a>
+      <a href="tel:+919622338902" class="block text-gold font-medium pt-2 border-t border-white/10">
+        <i class="fa-solid fa-phone mr-2"></i> +91 9622338902
+      </a>
+      <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full gold-gradient text-espresso font-semibold py-3 rounded-full mt-2">
+        Book a Table
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Background Image -->
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80" alt="Luxury Cafe Interior" class="absolute inset-0 w-full h-full object-cover scale-105" />
+    <div class="absolute inset-0 hero-overlay"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-10 py-20 w-full">
+      <div class="max-w-2xl animate-fade">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-semibold tracking-widest uppercase mb-6 backdrop-blur-sm">
+          <i class="fa-solid fa-award"></i> Bandra West, Mumbai • Est. 2021
+        </div>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-cream leading-[1.1] mb-6">
+          Every Sip Tells a <span class="italic text-gold">Warm</span> Story.
+        </h1>
+        <p class="text-cream/80 text-base sm:text-lg leading-relaxed mb-10 max-w-xl">
+          Handcrafted single-origin Arabica coffee, flaky French butter croissants, and a cozy ambiance built for conversations and deep work.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/menu.html" class="gold-gradient text-espresso font-bold px-8 py-4 rounded-full shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5 transition inline-flex items-center gap-2">
+            Explore Menu <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button onclick="openBookingModal()" class="px-8 py-4 rounded-full border border-cream/40 text-cream font-semibold hover:bg-cream hover:text-espresso transition backdrop-blur-sm inline-flex items-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Reserve a Table
+          </button>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-cream/15 max-w-lg">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">4.9★</p>
+            <p class="text-xs text-cream/70 mt-1">1,200+ Google Reviews</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</p>
+            <p class="text-xs text-cream/70 mt-1">Arabica Chikmagalur</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Fresh</p>
+            <p class="text-xs text-cream/70 mt-1">Baked Every 3 Hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS SECTION -->
+  <section class="py-20 bg-sand relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-espresso/5 group">
+          <div class="w-14 h-14 rounded-2xl bg-espresso text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+            <i class="fa-solid fa-mug-hot"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold mb-3">Artisan Coffee</h3>
+          <p class="text-espresso/70 text-sm leading-relaxed">Small-batch roasted beans sourced directly from Chikmagalur estates, brewed to perfection by certified baristas.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-espresso/5 group">
+          <div class="w-14 h-14 rounded-2xl bg-espresso text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+            <i class="fa-solid fa-bread-slice"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold mb-3">In-House Bakery</h3>
+          <p class="text-espresso/70 text-sm leading-relaxed">Golden croissants, sourdough toasts, and decadent cheesecakes baked fresh every single morning.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-espresso/5 group">
+          <div class="w-14 h-14 rounded-2xl bg-espresso text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+            <i class="fa-solid fa-wifi"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold mb-3">Cozy Workspace</h3>
+          <p class="text-espresso/70 text-sm leading-relaxed">High-speed fiber Wi-Fi, plug points at every table, and acoustic playlists crafted for calm focus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE BESTSELLERS -->
+  <section class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+        <div>
+          <span class="text-gold font-semibold text-xs tracking-[0.25em] uppercase">Curated Favorites</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold mt-2">Signature Bestsellers</h2>
+        </div>
+        <a href="/menu.html" class="inline-flex items-center gap-2 font-semibold text-espresso border-b-2 border-gold pb-1 hover:text-gold transition w-fit">
+          View Full Menu <i class="fa-solid fa-arrow-right-long"></i>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Dish 1 -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Hazelnut Latte" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-espresso/90 text-gold text-xs font-bold px-3 py-1 rounded-full">Bestseller</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold">Roasted Hazelnut Latte</h3>
+              <span class="font-bold text-gold text-lg">₹240</span>
+            </div>
+            <p class="text-sm text-espresso/65 mt-2">Velvety steamed milk poured over double espresso with house-made hazelnut syrup.</p>
+          </div>
+        </div>
+
+        <!-- Dish 2 -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Butter Croissant" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-gold text-espresso text-xs font-bold px-3 py-1 rounded-full">Fresh Baked</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold">Classic Butter Croissant</h3>
+              <span class="font-bold text-gold text-lg">₹190</span>
+            </div>
+            <p class="text-sm text-espresso/65 mt-2">27 flaky, golden layers made with French cultured butter. Served warm with berry jam.</p>
+          </div>
+        </div>
+
+        <!-- Dish 3 -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Belgian Truffle Cake" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-espresso/90 text-gold text-xs font-bold px-3 py-1 rounded-full">Chef's Pick</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold">Dark Truffle Slice</h3>
+              <span class="font-bold text-gold text-lg">₹290</span>
+            </div>
+            <p class="text-sm text-espresso/65 mt-2">Rich 70% Belgian dark chocolate ganache layered with moist espresso sponge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY (With Lightbox Popup) -->
+  <section class="py-24 bg-espresso text-cream">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <span class="text-gold font-semibold text-xs tracking-[0.25em] uppercase">Visual Vibe</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold mt-2">Inside Brew &amp; Crumb</h2>
+        <p class="text-cream/65 text-sm mt-3">Click any photo to view full screen.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80')" class="rounded-2xl overflow-hidden h-56 md:h-64 cursor-pointer group">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Coffee Cheers" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        </div>
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80')" class="rounded-2xl overflow-hidden h-56 md:h-64 cursor-pointer group">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Latte Art" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        </div>
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80')" class="rounded-2xl overflow-hidden h-56 md:h-64 cursor-pointer group">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Cafe Seating" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        </div>
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80')" class="rounded-2xl overflow-hidden h-56 md:h-64 cursor-pointer group">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Dessert Bowl" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/gallery.html" class="inline-flex items-center gap-2 border border-gold/50 text-gold hover:bg-gold hover:text-espresso font-semibold px-7 py-3 rounded-full transition">
+          View Full Gallery <i class="fa-solid fa-images"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS SECTION -->
+  <section class="py-24 bg-sand">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <span class="text-gold font-semibold text-xs tracking-[0.25em] uppercase">Loved By Mumbai</span>
+        <h2 class="font-serif text-4xl font-bold mt-2">What Our Guests Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-espresso/5">
+          <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-espresso/75 text-sm leading-relaxed">"Best hazelnut latte in Bandra! Their smart table QR menu and cozy lighting make it my go-to weekend spot."</p>
+          <p class="font-bold text-sm mt-5">— Riya Sharma</p>
+        </div>
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-espresso/5">
+          <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-espresso/75 text-sm leading-relaxed">"Croissants literally melt in your mouth. Staff is super warm and Wi-Fi speed is great for working."</p>
+          <p class="font-bold text-sm mt-5">— Arjun Mehta</p>
+        </div>
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-espresso/5">
+          <div class="text-gold mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-espresso/75 text-sm leading-relaxed">"Loved the dark truffle cake and peaceful vibe. Definitely a 10/10 cafe experience in the city."</p>
+          <p class="font-bold text-sm mt-5">— Neha Kulkarni</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE TAP CARD PROMO BANNER -->
+  <section class="py-14 bg-roast text-cream border-t border-gold/20">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Live Smart Demo</span>
+        <h3 class="font-serif text-2xl md:text-3xl font-bold mt-1">Want a website like this for your business?</h3>
+        <p class="text-cream/70 text-sm mt-1">Built &amp; powered by <strong class="text-gold">OneTapCard.in</strong> — Smart NFC, QR Menus &amp; Custom Websites.</p>
+      </div>
+      <a href="https://wa.me/919622338902?text=Hi%20OneTapCard.in!%20I%20saw%20the%20Brew%20%26%20Crumb%20demo%20and%20want%20a%20similar%20website%20for%20my%20business." target="_blank" class="gold-gradient text-espresso font-bold px-7 py-3.5 rounded-full whitespace-nowrap hover:scale-105 transition shadow-lg">
+        <i class="fa-brands fa-whatsapp mr-1"></i> Get Yours Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream/70 py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 grid md:grid-cols-3 gap-10">
+      <div>
+        <h4 class="font-serif text-2xl font-bold text-cream">Brew &amp; Crumb</h4>
+        <p class="text-sm mt-3 leading-relaxed">Pali Hill Road, Bandra West, Mumbai - 400050<br>Open Daily: 9:00 AM – 11:00 PM</p>
+        <p class="text-sm mt-3">
+          <a href="tel:+919622338902" class="text-gold hover:underline"><i class="fa-solid fa-phone mr-2"></i>+91 9622338902</a>
+        </p>
+      </div>
+      <div>
+        <h5 class="text-gold font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h5>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/menu.html" class="hover:text-gold transition">Digital Menu</a></li>
+          <li><a href="/about.html" class="hover:text-gold transition">Our Story</a></li>
+          <li><a href="/gallery.html" class="hover:text-gold transition">Photo Gallery</a></li>
+          <li><a href="/contact.html" class="hover:text-gold transition">Contact &amp; Map</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-gold font-semibold text-sm uppercase tracking-wider mb-4">Connect</h5>
+        <p class="text-sm mb-4">Follow us for daily brews &amp; seasonal bakes.</p>
+        <div class="flex gap-4 text-xl text-cream">
+          <a href="#" class="hover:text-gold transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-gold transition" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://wa.me/919622338902" target="_blank" class="hover:text-gold transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="tel:+919622338902" class="hover:text-gold transition" aria-label="Call Us"><i class="fa-solid fa-phone"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs text-cream/40 mt-12 pt-6 border-t border-white/5">
+      © 2026 Brew &amp; Crumb Cafe. Demo Website by <a href="https://onetapcard.in" class="text-gold hover:underline">OneTapCard.in</a>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button onclick="openBookingModal()" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 text-white shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition cursor-pointer" title="Book Table on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+  <!-- TABLE BOOKING POPUP MODAL -->
+  <div id="bookingModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-7 relative shadow-2xl animate-fade">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-espresso/50 hover:text-espresso text-xl cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-gold">Instant Reservation</span>
+      <h3 class="font-serif text-3xl font-bold mt-1 mb-5">Book Your Table</h3>
+      <form onsubmit="sendWhatsAppBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1 text-espresso/70">Your Name</label>
+          <input id="guestName" type="text" required placeholder="e.g. Rahul Verma" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white focus:outline-none focus:border-gold text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase mb-1 text-espresso/70">Guests</label>
+            <select id="guestCount" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white focus:outline-none focus:border-gold text-sm">
+              <option>2 People</option>
+              <option>3 People</option>
+              <option>4 People</option>
+              <option>5+ Group</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase mb-1 text-espresso/70">Date</label>
+            <input id="guestDate" type="date" required class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white focus:outline-none focus:border-gold text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase mb-1 text-espresso/70">Time Slot</label>
+            <select id="guestTime" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white focus:outline-none focus:border-gold text-sm">
+              <option>10:00 AM</option>
+              <option>12:30 PM</option>
+              <option>3:00 PM</option>
+              <option>6:00 PM</option>
+              <option>8:30 PM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase mb-1 text-espresso/70">Seating</label>
+            <select id="guestSeating" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white focus:outline-none focus:border-gold text-sm">
+              <option>Indoor AC</option>
+              <option>Outdoor Garden</option>
+              <option>Cozy Corner</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full gold-gradient text-espresso font-bold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Confirm on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX POPUP -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 p-4">
+    <button class="absolute top-6 right-6 text-white text-3xl cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightboxImg" src="" alt="Gallery Preview" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" />
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    function openBookingModal() {
+      const m = document.getElementById('bookingModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeBookingModal() {
+      const m = document.getElementById('bookingModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      const l = document.getElementById('lightboxModal');
+      l.classList.remove('hidden');
+      l.classList.add('flex');
+    }
+    function closeLightbox() {
+      const l = document.getElementById('lightboxModal');
+      l.classList.add('hidden');
+      l.classList.remove('flex');
+    }
+    function sendWhatsAppBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value;
+      const count = document.getElementById('guestCount').value;
+      const date = document.getElementById('guestDate').value;
+      const time = document.getElementById('guestTime').value;
+      const seating = document.getElementById('guestSeating').value;
+      const phone = '919622338902';
+      const text = `Hi Brew & Crumb! I'd like to book a table.\n• Name: ${name}\n• Guests: ${count}\n• Date: ${date}\n• Time: ${time}\n• Seating: ${seating}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+      closeBookingModal();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery (30 Moments) | Brew &amp; Crumb Artisan Cafe</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1F130D',
+            roast: '#2E1D14',
+            gold: '#C9965A',
+            goldLight: '#E0B47B',
+            cream: '#FAF6F0',
+            sand: '#F1E9DD'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(31, 19, 13, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C9965A 0%, #E6BF8A 50%, #B37E42 100%);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #C9965A 0%, #E6BF8A 50%, #B37E42 100%);
+      color: #1F130D;
+      border-color: transparent;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-gold selection:text-white">
+
+  <!-- TOP NAVIGATION -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-espresso font-serif font-bold text-xl shadow-lg group-hover:scale-105 transition">
+          B
+        </div>
+        <div>
+          <span class="font-serif text-xl md:text-2xl font-bold text-cream tracking-wide">Brew &amp; Crumb</span>
+          <span class="block text-[10px] tracking-[0.25em] text-gold uppercase -mt-1">Artisan Cafe</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/85">
+        <a href="/index.html" class="hover:text-gold transition">Home</a>
+        <a href="/menu.html" class="hover:text-gold transition">Menu</a>
+        <a href="/about.html" class="hover:text-gold transition">About</a>
+        <a href="/gallery.html" class="text-gold border-b border-gold pb-0.5">Gallery</a>
+        <a href="/contact.html" class="hover:text-gold transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/contact.html" class="hidden sm:inline-flex items-center gap-2 gold-gradient text-espresso font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition">
+          <i class="fa-regular fa-calendar-check"></i> Book a Table
+        </a>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-cream text-2xl p-2" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-espresso border-t border-gold/20 px-6 py-5 space-y-4">
+      <a href="/index.html" class="block text-cream/90 hover:text-gold">Home</a>
+      <a href="/menu.html" class="block text-cream/90 hover:text-gold">Menu</a>
+      <a href="/about.html" class="block text-cream/90 hover:text-gold">About</a>
+      <a href="/gallery.html" class="block text-gold font-medium">Gallery</a>
+      <a href="/contact.html" class="block text-cream/90 hover:text-gold">Contact</a>
+      <a href="tel:+919622338902" class="block text-gold font-medium pt-2 border-t border-white/10">
+        <i class="fa-solid fa-phone mr-2"></i> +91 9622338902
+      </a>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="pt-36 pb-16 bg-espresso text-cream text-center">
+    <div class="max-w-4xl mx-auto px-5 md:px-10">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-semibold tracking-widest uppercase mb-5">
+        Visual Story • 30 Curated Moments
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold mb-4">Our Photo Gallery</h1>
+      <p class="text-cream/70 text-sm sm:text-base max-w-xl mx-auto">
+        Explore 30 snapshots of our cozy interior, artisan coffee bar, flaky croissants, and freshly baked desserts. Tap any photo to view full screen.
+      </p>
+    </div>
+  </section>
+
+  <!-- CATEGORY FILTER TABS -->
+  <section class="py-7 bg-sand sticky top-20 z-30 border-b border-espresso/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-start md:justify-center gap-3 overflow-x-auto pb-1">
+      <button onclick="filterGallery('all', this)" class="gal-tab tab-active px-5 py-2.5 rounded-full text-sm font-semibold border border-espresso/15 whitespace-nowrap cursor-pointer transition">All Photos (30)</button>
+      <button onclick="filterGallery('vibe', this)" class="gal-tab bg-white text-espresso px-5 py-2.5 rounded-full text-sm font-semibold border border-espresso/15 whitespace-nowrap hover:border-gold cursor-pointer transition">Interior &amp; Vibe (7)</button>
+      <button onclick="filterGallery('coffee', this)" class="gal-tab bg-white text-espresso px-5 py-2.5 rounded-full text-sm font-semibold border border-espresso/15 whitespace-nowrap hover:border-gold cursor-pointer transition">Coffee Bar (8)</button>
+      <button onclick="filterGallery('bakery', this)" class="gal-tab bg-white text-espresso px-5 py-2.5 rounded-full text-sm font-semibold border border-espresso/15 whitespace-nowrap hover:border-gold cursor-pointer transition">Bakery &amp; Bites (8)</button>
+      <button onclick="filterGallery('dessert', this)" class="gal-tab bg-white text-espresso px-5 py-2.5 rounded-full text-sm font-semibold border border-espresso/15 whitespace-nowrap hover:border-gold cursor-pointer transition">Desserts (7)</button>
+    </div>
+  </section>
+
+  <!-- GALLERY GRID (Dynamically Rendered 30 Photos) -->
+  <section class="py-16 bg-cream min-h-screen">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-16 bg-roast text-cream border-t border-gold/20 text-center">
+    <div class="max-w-3xl mx-auto px-5">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">Experience the Vibe in Person</h2>
+      <p class="text-cream/70 text-sm mb-7">Book a cozy corner table for coffee, work, or a weekend dessert date.</p>
+      <a href="/contact.html" class="gold-gradient text-espresso font-bold px-8 py-4 rounded-full inline-flex items-center gap-2 hover:scale-105 transition shadow-xl">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Reserve a Table Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream/70 py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 grid md:grid-cols-3 gap-10">
+      <div>
+        <h4 class="font-serif text-2xl font-bold text-cream">Brew &amp; Crumb</h4>
+        <p class="text-sm mt-3 leading-relaxed">Pali Hill Road, Bandra West, Mumbai - 400050<br>Open Daily: 9:00 AM – 11:00 PM</p>
+        <p class="text-sm mt-3">
+          <a href="tel:+919622338902" class="text-gold hover:underline"><i class="fa-solid fa-phone mr-2"></i>+91 9622338902</a>
+        </p>
+      </div>
+      <div>
+        <h5 class="text-gold font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h5>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/index.html" class="hover:text-gold transition">Home</a></li>
+          <li><a href="/menu.html" class="hover:text-gold transition">Digital Menu</a></li>
+          <li><a href="/about.html" class="hover:text-gold transition">Our Story</a></li>
+          <li><a href="/contact.html" class="hover:text-gold transition">Contact &amp; Map</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-gold font-semibold text-sm uppercase tracking-wider mb-4">Connect</h5>
+        <p class="text-sm mb-4">Follow us for daily brews &amp; seasonal bakes.</p>
+        <div class="flex gap-4 text-xl text-cream">
+          <a href="#" class="hover:text-gold transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-gold transition" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://wa.me/919622338902" target="_blank" class="hover:text-gold transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="tel:+919622338902" class="hover:text-gold transition" aria-label="Call Us"><i class="fa-solid fa-phone"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs text-cream/40 mt-12 pt-6 border-t border-white/5">
+      © 2026 Brew &amp; Crumb Cafe. Demo Website by <a href="https://onetapcard.in" class="text-gold hover:underline">OneTapCard.in</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL WITH NEXT / PREV -->
+  <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/95 p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-gold text-3xl cursor-pointer z-10" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button onclick="changeSlide(-1)" class="absolute left-3 sm:left-8 text-white/80 hover:text-gold text-3xl p-3 cursor-pointer z-10" aria-label="Previous">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="text-center max-w-4xl w-full">
+      <img id="lightboxImg" src="" alt="Gallery Full Preview" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl" />
+      <p id="lightboxTitle" class="text-cream font-serif text-lg sm:text-xl mt-4"></p>
+      <p id="lightboxCounter" class="text-gold text-xs uppercase tracking-widest mt-1"></p>
+    </div>
+    <button onclick="changeSlide(1)" class="absolute right-3 sm:right-8 text-white/80 hover:text-gold text-3xl p-3 cursor-pointer z-10" aria-label="Next">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    const photos = [
+      // Interior & Vibe (7)
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Cozy Evening Seating', url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'The Espresso Bar', url: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Coffee With Friends', url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Warm Wooden Ambiance', url: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Sunlit Window Corner', url: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Quiet Work Table', url: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814' },
+      { cat: 'vibe', label: 'Interior & Vibe', title: 'Evening Cafe Lights', url: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93' },
+
+      // Coffee Bar (8)
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Signature Latte Art', url: 'https://images.unsplash.com/photo-1511920170033-f8396924c348' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Iced Caramel Latte', url: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Precision Pour-Over', url: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Classic Cappuccino', url: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Roasted Hazelnut Latte', url: 'https://images.unsplash.com/photo-1541167760496-1628856ab772' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Belgian Dark Mocha', url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd' },
+      { cat: 'coffee', label: 'Coffee Bar', title: '18-Hour Cold Brew', url: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5' },
+      { cat: 'coffee', label: 'Coffee Bar', title: 'Fresh Roasted Espresso Beans', url: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e' },
+
+      // Bakery & Bites (8)
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Classic Butter Croissants', url: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Avocado Sourdough Toast', url: 'https://images.unsplash.com/photo-1525351484163-7529414344d8' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Artisan Sourdough Loaves', url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Flaky Almond Pastries', url: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Freshly Baked Cinnamon Rolls', url: 'https://images.unsplash.com/photo-1583527976767-5399024eeb05' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'French Breakfast Spread', url: 'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Grilled Sourdough Sandwich', url: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af' },
+      { cat: 'bakery', label: 'Bakery & Bites', title: 'Warm Bakery Basket', url: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f' },
+
+      // Desserts (7)
+      { cat: 'dessert', label: 'Desserts', title: 'Belgian Truffle Slice', url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587' },
+      { cat: 'dessert', label: 'Desserts', title: 'Lotus Biscoff Cheesecake', url: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad' },
+      { cat: 'dessert', label: 'Desserts', title: 'Fresh Berry Parfait', url: 'https://images.unsplash.com/photo-1488477181946-6428a0291777' },
+      { cat: 'dessert', label: 'Desserts', title: 'Classic Italian Tiramisu', url: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9' },
+      { cat: 'dessert', label: 'Desserts', title: 'Dark Chocolate Brownie', url: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e' },
+      { cat: 'dessert', label: 'Desserts', title: 'Strawberry Cream Cake', url: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187' },
+      { cat: 'dessert', label: 'Desserts', title: 'French Macaron Platter', url: 'https://images.unsplash.com/photo-1558326567-98ae2405596b' }
+    ];
+
+    const grid = document.getElementById('galleryGrid');
+    let visibleIndices = photos.map((_, i) => i);
+    let currentPos = 0;
+
+    function renderGallery(filter = 'all') {
+      grid.innerHTML = '';
+      visibleIndices = [];
+      photos.forEach((p, idx) => {
+        if (filter === 'all' || p.cat === filter) {
+          const pos = visibleIndices.length;
+          visibleIndices.push(idx);
+          const card = document.createElement('div');
+          card.className = 'gal-item group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer animate-fade';
+          card.onclick = () => openLightbox(pos);
+          card.innerHTML = `
+            <img src="${p.url}?auto=format&fit=crop&w=800&q=80" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div>
+                <span class="text-gold text-[11px] font-bold uppercase tracking-widest">${p.label}</span>
+                <h3 class="text-cream font-serif text-xl font-bold">${p.title}</h3>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function filterGallery(category, btn) {
+      document.querySelectorAll('.gal-tab').forEach(t => {
+        t.classList.remove('tab-active');
+        t.classList.add('bg-white', 'text-espresso');
+      });
+      btn.classList.add('tab-active');
+      btn.classList.remove('bg-white', 'text-espresso');
+      renderGallery(category);
+    }
+
+    function openLightbox(pos) {
+      currentPos = pos;
+      updateLightbox();
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changeSlide(dir) {
+      currentPos = (currentPos + dir + visibleIndices.length) % visibleIndices.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const p = photos[visibleIndices[currentPos]];
+      document.getElementById('lightboxImg').src = `${p.url}?auto=format&fit=crop&w=1400&q=85`;
+      document.getElementById('lightboxTitle').textContent = p.title;
+      document.getElementById('lightboxCounter').textContent = `${currentPos + 1} / ${visibleIndices.length} • ${p.label}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (!modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+      }
+    });
+
+    // Initial load
+    renderGallery('all');
+  </script>
+</body>
+</html>
